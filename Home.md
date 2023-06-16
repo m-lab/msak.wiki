@@ -15,11 +15,10 @@ sequenceDiagram
         Client-->>Client: (optional) Read LastRTT
         Client-->>-UDP Server: Send ping back as-is
         activate UDP Server
-        UDP Server-->>-UDP Server: Compute RTT
+        UDP Server-->>-UDP Server: Update LastRTT
     end
     Note over UDP Server: Stop sending after 5s
-    activate Client
-    Client-->>-Client: Wait 3*LastRTT
+    Note over Client: Wait for min(3 * LastRTT, 2 seconds)
     Client->+HTTP Server: /result?access_token=<...>
     HTTP Server-->>HTTP Server: Verify access_token
     HTTP Server-->>-Client: Send JSON summary
