@@ -2,7 +2,7 @@
 
 ```mermaid
 sequenceDiagram
-    Note over Client,UDP Server,HTTP Server: Authenticate to start session
+    Note over Client,UDP Server: Authenticate to start session
     Client->>+HTTP Server: /authorize?access_token=<...>
     HTTP Server->>HTTP Server: Verify access_token
     HTTP Server-->>-Client: {"Type": "c2s","Seq":0,"ID":"<mid>"}
@@ -19,8 +19,7 @@ sequenceDiagram
         activate UDP Server
         UDP Server-->>-UDP Server: Update LastRTT
     end
-    Note over UDP Server: Stop sending after 5s
-    Note over Client: Wait for min(3 * LastRTT, 2 seconds)
+    Note over Client,UDP Server: Client receives summary results
     Client->+HTTP Server: /result?access_token=<...>
     HTTP Server-->>HTTP Server: Verify access_token
     HTTP Server-->>-Client: Send JSON summary
