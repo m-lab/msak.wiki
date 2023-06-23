@@ -5,7 +5,7 @@ sequenceDiagram
     Client->>+HTTP Server: /authorize?access_token=<...>
     HTTP Server->>HTTP Server: Verify access_token
     HTTP Server-->>-Client: {"Type": "c2s","Seq":0,"ID":"<mid>"}
-    Note over Client,UDP Server: Kickoff message
+    Note over Client,UDP Server: Client sends kickoff UDP packet
     Client->>+UDP Server: {"Type": "c2s","Seq":0,"ID":"<mid>"}
     par Send ping packets for 5s
         loop Every ~25ms
